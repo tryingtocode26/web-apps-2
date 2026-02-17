@@ -1,6 +1,19 @@
 <h1>New Post</h1>
 
-<form action="/posts" method="post">
-  <%# add form fields %>
-  <button>Submit</button>
-</form>
+<%= form_with model: @post do |f| %>
+  <p>
+    <%= f.label "author" %>
+    <%= f.text_field "author" %>
+  </p>
+  <p>
+    <%= f.label "body" %>
+    <%= f.text_area "body" %>
+  </p>
+  <p>
+    <%= f.label "image" %>
+    <%= f.text_field "image" %>
+  </p>
+  <p>
+    <%= f.submit %>
+  </p>
+<% end %>
