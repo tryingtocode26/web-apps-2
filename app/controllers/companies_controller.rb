@@ -1,11 +1,17 @@
 class CompaniesController < ApplicationController
 
   def index
+    @companies = Company.all
     # find all Company rows
     # render companies/index view
   end
 
   def show
+    # puts "---------"
+    # params["id"]
+    # puts "---------"
+    @company = Company.find_by({"id" => params["id"]})
+    puts @company
     # find a Company
     # render companies/show view with details about Company
   end
@@ -14,12 +20,13 @@ class CompaniesController < ApplicationController
     # render view with new Company form
   end
 
-  # def create
+  def create
   #   # start with a new Company
   #   # assign user-entered form data to Company's columns
   #   # save Company row
   #   # redirect user
-  # end
+    redirect_to "/companies"
+  end
 
   # def edit
   #   # find a Company
